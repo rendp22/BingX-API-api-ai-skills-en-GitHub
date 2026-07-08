@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.4] - 2026-07-08
+
+- Add: 3 risk and validation skills (bingx-risk-manager, bingx-portfolio-dashboard, bingx-backtest)
+
 ## [0.1.3] - 2026-06-18
 
 - Add: 5 trading analysis skills (bingx-technical-analysis, bingx-rsi-bottom-hunter, bingx-maker-entry, bingx-trade-review, bingx-dynamic-sl-tp)
