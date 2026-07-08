@@ -55,3 +55,5 @@ No `positionValue` field is documented for Coin-M — notional is approximated a
 **Output fields:** `equity.total_equity_usdt`, `equity.breakdown[]`, `positions[]`, `total_notional_exposure`, `total_margin_used`, `total_unrealized_pnl`, `exposure_pct_of_equity`, `margin_pct_of_equity`, `largest_concentration`, `warnings[]`
 
 Positions with a zero `positionAmt` are dropped before aggregation (no open exposure). Positions are returned sorted by notional, descending.
+
+BingX returns `data: null` (not `[]`) for `allAccountBalance`/positions endpoints when the account has no activity in that market — the script treats a `null` input the same as an empty array, so pass the raw response through as-is without special-casing it.

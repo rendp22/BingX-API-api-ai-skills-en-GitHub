@@ -66,9 +66,9 @@ def main():
     args = parser.parse_args()
 
     try:
-        all_account_balance = json.loads(args.all_account_balance)
-        swap_positions = json.loads(args.swap_positions)
-        cswap_positions = json.loads(args.cswap_positions)
+        all_account_balance = json.loads(args.all_account_balance) or []
+        swap_positions = json.loads(args.swap_positions) or []
+        cswap_positions = json.loads(args.cswap_positions) or []
     except json.JSONDecodeError as e:
         print(json.dumps({"error": f"Invalid JSON input: {e}"}))
         sys.exit(1)
