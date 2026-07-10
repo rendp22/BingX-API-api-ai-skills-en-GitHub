@@ -85,8 +85,8 @@ def compute_score(df):
     pattern_score = 50
     if cdl_cols:
         recent = df[cdl_cols].tail(5)
-        bullish = (recent > 0).sum().sum()
-        bearish = (recent < 0).sum().sum()
+        bullish = int((recent > 0).sum().sum())
+        bearish = int((recent < 0).sum().sum())
         if bullish > bearish:
             pattern_score = min(100, 50 + bullish * 10)
         elif bearish > bullish:
