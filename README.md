@@ -1,6 +1,6 @@
 # BingX OpenAPI Skills
 
-> A BingX Exchange API Skills Library for AI coding assistants — 21 skill modules covering perpetual futures, spot trading, coin-margined contracts, copy trading, account management, and trading analysis.
+> A BingX Exchange API Skills Library for AI coding assistants — 30 skill modules covering perpetual futures, spot trading, coin-margined contracts, copy trading, account management, and trading analysis.
 
 Once installed, you can interact with the AI using natural language to query market data, place trades, and manage accounts — no manual API coding required.
 
@@ -81,6 +81,9 @@ After installation, the AI assistant will automatically recognize the following 
 - **bingx-maker-entry** — Multi-level limit order entry near best price, dynamically adjusts as price moves to save taker fees
 - **bingx-trade-review** — Trade review and performance analysis (win rate, PnL, drawdown, charts, custom tags)
 - **bingx-dynamic-sl-tp** — Dynamic SL/TP based on ATR, volatility, and market structure; supports trailing stop and partial take-profit
+- **bingx-risk-manager** — Position sizing from account balance, risk %, and stop distance; leverage recommendation; daily loss-limit circuit breaker
+- **bingx-portfolio-dashboard** — Unified exposure report across spot, USDT-M, and Coin-M accounts, with concentration and over-exposure warnings
+- **bingx-backtest** — Local backtesting (RSI oversold, SMA crossover, or custom signals) against historical klines before trading a strategy live
 
 ---
 
@@ -228,6 +231,9 @@ After reading these files, the AI can autonomously handle HMAC SHA256 signing, r
 | `bingx-maker-entry` | Multi-level limit order entry, dynamic adjustment, fee savings | Yes |
 | `bingx-trade-review` | Trade performance review: win rate, PnL, drawdown, charts, custom tags | Yes |
 | `bingx-dynamic-sl-tp` | ATR/volatility/structure-based dynamic SL/TP, trailing stop, partial TP | Yes |
+| `bingx-risk-manager` | Position sizing, leverage recommendation, daily loss-limit circuit breaker | Yes |
+| `bingx-portfolio-dashboard` | Unified exposure report across spot, USDT-M, and Coin-M accounts | Yes |
+| `bingx-backtest` | Local backtesting of RSI/SMA/custom-signal strategies against historical klines | Yes |
 
 ---
 
