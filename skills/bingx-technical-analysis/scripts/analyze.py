@@ -296,7 +296,15 @@ def main():
         sys.exit(1)
 
     if args.mode in ("full", "indicator"):
-        df.ta.strategy("All")
+        df.ta.ema(length=7, append=True)
+        df.ta.ema(length=25, append=True)
+        df.ta.ema(length=99, append=True)
+        df.ta.adx(append=True)
+        df.ta.supertrend(append=True)
+        df.ta.rsi(append=True)
+        df.ta.macd(append=True)
+        df.ta.bbands(length=20, append=True)
+        df.ta.obv(append=True)
 
     if args.mode in ("full", "pattern"):
         df.ta.cdl_pattern(name="all")
