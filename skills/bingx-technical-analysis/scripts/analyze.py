@@ -274,15 +274,8 @@ def extract_latest(df, mode):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", default="full")
-    parser.add_argument("--symbol", default="BTC-USDT")
-    parser.add_argument("--interval", default="4h")
-    parser.add_argument("--klines", required=True)
-    args = parser.parse_args()
-
-    df = pd.DataFrame(json.loads(args.klines))
+def klines_to_df(klines):
+    df = pd.DataFrame(klines)
     df.columns = [c.lower() for c in df.columns]
     for col in ["open", "high", "low", "close", "volume"]:
         if col in df.columns:
@@ -290,12 +283,11 @@ def main():
     if "time" in df.columns:
         df.index = pd.to_datetime(df["time"], unit="ms", utc=True)
         df.index.name = "date"
+    return df
 
-    if len(df) < 50:
-        print(json.dumps({"error": "Insufficient kline data, at least 50 candles required"}))
-        sys.exit(1)
 
-    if args.mode in ("full", "indicator"):
+def compute_indicators(df, mode):
+    if mode in ("full", "indicator"):
         df.ta.ema(length=7, append=True)
         df.ta.ema(length=25, append=True)
         df.ta.ema(length=99, append=True)
@@ -306,12 +298,42 @@ def main():
         df.ta.bbands(length=20, append=True)
         df.ta.obv(append=True)
 
-    if args.mode in ("full", "pattern"):
+    if mode in ("full", "pattern"):
         df.ta.cdl_pattern(name="all")
 
-    result = extract_latest(df, args.mode)
-    result["symbol"] = args.symbol
-    result["interval"] = args.interval
+    return df
+
+
+def analyze(klines, mode="full", symbol="BTC-USDT", interval="4h"):
+    """Run the full indicator/score pipeline in-process (no subprocess needed).
+
+    `klines` is a list of dicts with time/open/high/low/close/volume keys
+    (same shape the CLI accepts via --klines JSON).
+    """
+    df = klines_to_df(klines)
+    if len(df) < 50:
+        return {"error": "Insufficient kline data, at least 50 candles required"}
+
+    compute_indicators(df, mode)
+
+    result = extract_latest(df, mode)
+    result["symbol"] = symbol
+    result["interval"] = interval
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", default="full")
+    parser.add_argument("--symbol", default="BTC-USDT")
+    parser.add_argument("--interval", default="4h")
+    parser.add_argument("--klines", required=True)
+    args = parser.parse_args()
+
+    result = analyze(json.loads(args.klines), mode=args.mode, symbol=args.symbol, interval=args.interval)
+    if "error" in result and len(result) == 1:
+        print(json.dumps(result))
+        sys.exit(1)
     print(json.dumps(result, ensure_ascii=False))
 
 
