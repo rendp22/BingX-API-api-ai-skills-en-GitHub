@@ -1,0 +1,147 @@
+[storage]
+schemas_dirname = "schemas"
+max_depth = 3
+field_sources = {"project" = "system", "user" = "system", "date" = "system", "topic" = "menu", "category" = "menu", "source" = "menu"}
+default_group = "general"
+default_project = "default"
+default_user = "default"
+slug_max_length = 80
+abstract_max_chars = 240
+archive_sessions_enabled = true
+lock_timeout_seconds = 30.0
+lock_poll_seconds = 0.02
+
+[index]
+hash_prefix_length = 16
+chunk_min_chars = 200
+bm25_abstract_weight = 2.0
+bm25_body_weight = 1.0
+tokenizer = "ascii"
+vector_enabled = false
+vector_model = "BAAI/bge-small-en-v1.5"
+
+[memory_md]
+budget_bytes = 8192
+max_lines = 120
+header = "# MEMORY.md"
+
+[weight]
+initial = 1.0
+floor = 0.05
+ceiling = 5.0
+boost_step = 0.5
+decay_step = 0.1
+decay_after_days = 30.0
+
+[recall]
+default_limit = 8
+candidate_pool_multiplier = 10
+recency_half_life_days = 180.0
+recency_decay_base = 0.5
+recency_floor = 0.25
+memory_md_weight_floor = 0.75
+synthesis_hint = true
+context_full_text_entries = 4
+injection_enabled = true
+injection_budget_bytes = 8192
+anchor_context_chars = 160
+snippet_max_chars = 400
+
+[manage]
+auto_dream = true
+claim_lease_seconds = 1800.0
+trigger_min_hours = 24.0
+trigger_min_sessions = 3
+cluster_min_files = 5
+cluster_min_shared_tokens = 2
+merge_proposal_similarity = 0.75
+link_cooccurrence_min = 2
+abstract_min_words = 3
+max_boosts_per_sleep = 3
+max_merges_per_sleep = 3
+max_supersedes_per_sleep = 5
+max_splits_per_sleep = 2
+max_deletes_per_sleep = 3
+split_min_sections = 3
+review_max_steps = 8
+review_max_tool_calls = 24
+review_tool_result_chars = 8000
+review_evidence_chars = 32000
+review_raw_session_evidence = false
+git_commit = true
+dream_report_dirname = "dream-reports"
+
+[write]
+watermark_dirname = "watermarks"
+session_archive_enabled = true
+hook_timeout_seconds = 20.0
+batch_hint = true
+max_distill_input_chars = 24000
+reconcile_entries = 8
+reconcile_query_chars = 2000
+repair_rounds = 1
+pending_dirname = "pending"
+pending_message_threshold = 20
+pending_token_threshold = 4000
+chars_per_token = 4
+idle_seconds = 900.0
+distill_on_boundary = true
+slot_table = true
+event_lane = true
+max_rounds = 3
+tool_result_chars = 4000
+
+[write.jobs]
+jobs_dirname = "write-jobs"
+lease_seconds = 1800.0
+heartbeat_seconds = 300.0
+max_attempts = 3
+backoff_base_seconds = 30.0
+backoff_max_seconds = 3600.0
+backoff_jitter = 0.25
+retention_days = 14.0
+trace_enabled = true
+trace_bodies = false
+trace_max_bytes = 262144
+error_max_chars = 1000
+
+[executor]
+reasoner = "host"
+host = "claude-code"
+host_provider = ""
+host_allow_data_training = false
+host_model = ""
+model = "google/gemini-3.7-flash"
+endpoint = ""
+project = ""
+location = "global"
+timeout_seconds = 120.0
+tool_mode = "auto"
+command = "mem distill"
+attempts = 3
+
+[executor.write]
+reasoner = ""
+host = ""
+host_provider = ""
+host_allow_data_training = false
+host_model = ""
+model = ""
+endpoint = ""
+project = ""
+location = ""
+timeout_seconds = 0.0
+tool_mode = ""
+
+[executor.manage]
+reasoner = ""
+host = ""
+host_provider = ""
+host_allow_data_training = false
+host_model = ""
+model = ""
+endpoint = ""
+project = ""
+location = ""
+timeout_seconds = 0.0
+tool_mode = ""
